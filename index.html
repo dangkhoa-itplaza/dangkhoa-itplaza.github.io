@@ -87,10 +87,15 @@ body:not(.khoa) #boqua{display:none}
 @keyframes hienlogo{to{opacity:1}}
 #bios .tieu{color:#fff;font-weight:700}
 #bios .do{color:var(--do-sang)}
-#bios .khoi{position:absolute;right:5.5vw;top:calc(max(4.5vh,env(safe-area-inset-top)) + 64px);margin:0;font:700 clamp(12px,1.75vw,24px)/1.05 var(--mono);
-  color:var(--do-sang);text-shadow:0 0 6px rgba(255,70,70,.9),0 0 22px rgba(228,30,38,.6);white-space:pre;z-index:1;pointer-events:none}
-#bios .khoi .nho{display:block;color:#ffd65c;text-shadow:0 0 6px rgba(255,214,92,.7);text-align:center;margin-top:10px;letter-spacing:.3em;font-size:1.1em}
-@media(max-width:900px){#bios .khoi{right:auto;left:50%;translate:-50% 0;top:auto;bottom:calc(7vh + 92px);font-size:clamp(12px,3.9vw,17px);text-align:center}}
+#bios .khoi{position:absolute;right:5.5vw;top:calc(max(4.5vh,env(safe-area-inset-top)) + 64px);z-index:1;pointer-events:none;width:clamp(170px,17vw,270px)}
+#bios .khoi svg{display:block;width:100%;height:auto;overflow:visible}
+#bios .khoi .tat{fill:rgba(255,60,60,.07)}
+#bios .khoi .sang{fill:#ff3b3b;opacity:0;transition:opacity .12s;filter:drop-shadow(0 0 3px rgba(255,70,70,.95)) drop-shadow(0 0 9px rgba(228,30,38,.55))}
+#bios .khoi .sang.bat{opacity:1}
+#bios .khoi .sang i{display:none}
+#bios .khoi .nho{display:block;color:#ffd65c;text-shadow:0 0 6px rgba(255,214,92,.6);text-align:center;margin-top:14px;letter-spacing:.32em;font:clamp(18px,1.9vw,26px) var(--bios);opacity:0;transition:opacity .5s}
+#bios .khoi .nho.bat{opacity:1}
+@media(max-width:900px){#bios .khoi{right:auto;left:50%;translate:-50% 0;top:auto;bottom:calc(7vh + 86px);width:min(44vw,190px)}}
 @media(max-height:700px) and (max-width:900px){#bios .khoi{display:none}}
 #bios .thanh-nap{display:inline-block;font-family:var(--mono);font-size:.72em;vertical-align:.08em;color:var(--do-sang);text-shadow:0 0 8px rgba(228,30,38,.7)}
 #bios .ok{color:#56ff7c;text-shadow:0 0 6px rgba(86,255,124,.6)}
@@ -405,7 +410,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <!-- 1. BIOS -->
 <div id="bios" onclick="quaBios()" role="button" aria-label="Nhấn để tiếp tục"><div class="crt">
   <div class="quet"></div>
-  <pre class="khoi" id="khoi" aria-hidden="true"></pre>
+  <div class="khoi" id="khoi" aria-hidden="true"></div>
   <div class="dau-bios"><img class="bios-logo" src="anh/01-logo-DK-2007.png" alt=""><div id="bios-dau"></div></div>
   <div id="bios-chu"></div>
   <div class="goiy" id="goiy">Nhấn phím bất kỳ để vào Đăng Khoa_<span>█</span></div>
@@ -547,7 +552,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <!-- KHOẢNH KHẮC -->
 <section id="khoanhkhac"><div class="vung">
   <div class="nhan hien">Khoảnh khắc</div>
-  <h2 class="hien">Trong ca, <em>ngoài ca</em></h2>
+  <h2 class="hien">Làm hết mình, <em>chơi hết mình</em></h2>
   <p class="lon hien">2009 – 2010. Góc bảo hành, góc kỹ thuật, bún chả Ngọc Khánh, lẩu Phùng Hưng, liên hoan cuối năm.</p>
   <div class="album hien" id="dskk">
     <figure class="to"><img src="anh/kk-camera-phong-bao-hanh.jpg" alt="Phòng bảo hành qua camera · 20/2/2009" loading="lazy"><figcaption>Phòng bảo hành qua camera · 20/2/2009</figcaption></figure>
@@ -734,8 +739,11 @@ const ngu=ms=>new Promise(r=>setTimeout(r,ms));
 async function viet(html){if(quaRoi)return;const d=document.createElement('div');d.innerHTML=html||'&nbsp;';const n=Math.max(1,d.textContent.length);d.style.setProperty('--n',n);d.style.setProperty('--t',Math.min(.5,n*.009)+'s');bc.appendChild(d);await ngu(Math.min(500,n*9));return d}
 async function goBios(){
   await ngu(1000);if(quaRoi)return;
-  {const K=['██████╗  ██████╗ ','╚════██╗██╔═████╗',' █████╔╝██║██╔██║','██╔═══╝ ████╔╝██║','███████╗╚██████╔╝','╚══════╝ ╚═════╝ '];
-    (async()=>{for(const d of K){if(quaRoi||!$('#khoi'))return;$('#khoi').textContent+=d+'\n';await ngu(70)}$('#khoi')?.insertAdjacentHTML('beforeend','<span class="nho">2006 · 2026</span>')})()}
+  {const G=['01110100010000100010001000100011111','01110100011000110001100011000101110'],C=10,o=[];let tat='',sang='';
+   for(let r=0;r<7;r++)for(let g=0;g<2;g++)for(let c=0;c<5;c++){const x=(g*6+c)*C,y=r*C;tat+=`<rect class="tat" x="${x}" y="${y}" width="8.4" height="8.4" rx="1.4"/>`;
+     if(G[g][r*5+c]==='1')sang+=`<rect class="sang" data-r="${r}" x="${x}" y="${y}" width="8.4" height="8.4" rx="1.4"/>`}
+   const k=$('#khoi');k.innerHTML=`<svg viewBox="-1 -1 110 72">${tat}${sang}</svg><span class="nho">2006 · 2026</span>`;
+   (async()=>{for(let r=0;r<7;r++){if(quaRoi||!$('#khoi'))return;k.querySelectorAll(`.sang[data-r="${r}"]`).forEach(e=>e.classList.add('bat'));await ngu(90)}k.querySelector('.nho')?.classList.add('bat')})()}
   $('#bios-dau').innerHTML='<span class="tieu" style="--n:28;--t:.3s">DangKhoa Modular BIOS v20.06</span><span class="dong-mo" style="--n:38;--t:.35s;animation-delay:.3s">'+(hep()?'(C) 2006-2026 Dang Khoa':'Copyright (C) 2006-2026, Dang Khoa JSC')+'</span><span class="do" style="--n:20;--t:.25s;animation-delay:.65s">Bao hanh ca niem tin</span>';
   await ngu(500);
   await viet(hep()?'CPU : Intel Celeron D 315 2.26GHz':'Main Processor : Intel(R) Celeron(R) D 315 2.26GHz');
