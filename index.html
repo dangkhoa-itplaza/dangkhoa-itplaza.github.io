@@ -329,6 +329,7 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 
 /* ============ VIDEO ============ */
 .video-cu{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:18px;border:1px solid var(--vien);border-radius:10px;background:var(--nen2)}
+.vc-anh{flex:1 1 380px;margin:0;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 6px #1b1b20}.vc-anh img{display:block;width:100%;height:auto}.vc-anh figcaption{display:none}
 .vc-man{flex:0 1 480px;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #1b1b20}
 .vc-man video{display:block;width:100%;aspect-ratio:11/9;filter:contrast(1.05) saturate(1.1)}
 .vc-chu b{display:block;font-size:20px}.vc-chu small{color:var(--mo)}
@@ -574,7 +575,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="khoanhkhac"><div class="vung">
   <div class="nhan hien">Khoảnh khắc</div>
   <h2 class="hien">Làm hết mình, <em>chơi hết mình</em></h2>
-  <p class="lon hien">2009 – 2010. Góc bảo hành, góc kỹ thuật, bún chả Ngọc Khánh, lẩu Phùng Hưng, liên hoan cuối năm.</p>
+  <p class="lon hien">Góc bảo hành, góc kỹ thuật, giờ nghỉ trưa, bún chả Ngọc Khánh, lẩu Phùng Hưng, đi biển, liên hoan, sinh nhật 4 năm.</p>
   <div class="album hien" id="dskk">
     <figure class="to"><img src="anh/kk-camera-phong-bao-hanh.jpg" alt="Phòng bảo hành qua camera · 20/2/2009" loading="lazy"><figcaption>Phòng bảo hành qua camera · 20/2/2009</figcaption></figure>
     <figure class=""><img src="anh/kk-goc-bao-hanh.jpg" alt="Góc bảo hành · 10/2009" loading="lazy"><figcaption>Góc bảo hành · 10/2009</figcaption></figure>
@@ -585,10 +586,17 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
     <figure class=""><img src="anh/kk-lien-hoan.jpg" alt="Liên hoan · 2/2010" loading="lazy"><figcaption>Liên hoan · 2/2010</figcaption></figure>
     <figure class=""><img src="anh/kk-lau-phung-hung.jpg" alt="Lẩu Phùng Hưng · 2/2010" loading="lazy"><figcaption>Lẩu Phùng Hưng · 2/2010</figcaption></figure>
     <figure class=""><img src="anh/kk-bun-cha-ngoc-khanh.jpg" alt="Bún chả Ngọc Khánh · 2/2010" loading="lazy"><figcaption>Bún chả Ngọc Khánh · 2/2010</figcaption></figure>
+    <figure class=""><img src="anh/kk-gio-nghi-trua.jpg" alt="Giờ nghỉ trưa" loading="lazy"><figcaption>Giờ nghỉ trưa</figcaption></figure>
+    <figure class=""><img src="anh/kk-tang-hoa.jpg" alt="Tặng hoa ở siêu thị" loading="lazy"><figcaption>Tặng hoa ở siêu thị</figcaption></figure>
+    <figure class=""><img src="anh/kk-di-bien.jpg" alt="Đi biển" loading="lazy"><figcaption>Đi biển</figcaption></figure>
+    <figure class=""><img src="anh/kk-lien-hoan-2.jpg" alt="Liên hoan" loading="lazy"><figcaption>Liên hoan</figcaption></figure>
+    <figure class=""><img src="anh/kk-ngay-nghi.jpg" alt="Ngày nghỉ" loading="lazy"><figcaption>Ngày nghỉ</figcaption></figure>
+    <figure class=""><img src="anh/kk-ben-xe-buyt.jpg" alt="Bến xe buýt" loading="lazy"><figcaption>Bến xe buýt</figcaption></figure>
   </div>
   <div class="video-cu hien">
+    <figure class="vc-anh"><img src="anh/kk-sinh-nhat-4-nam.jpg" alt="Ảnh tập thể sinh nhật 4 năm Đăng Khoa · 2010" loading="lazy"><figcaption>Sinh nhật 4 năm Đăng Khoa · 2010</figcaption></figure>
     <div class="vc-man"><video controls preload="none" playsinline poster="anh/video-sinh-nhat-dk-poster.jpg"><source src="anh/video-sinh-nhat-dk.mp4" type="video/mp4"></video></div>
-    <div class="vc-chu"><b>Sinh nhật Đăng Khoa</b><small>Quay bằng điện thoại · 45 giây</small></div>
+    <div class="vc-chu"><b>Sinh nhật 4 năm · 2010</b><small>Ảnh tập thể và video quay bằng điện thoại · 45 giây</small></div>
   </div>
 </div></section>
 
@@ -861,7 +869,7 @@ locTen();
  const s=H.map(h=>'<span>'+h+'</span><span><i>•</i></span>').join('');$('#hang').innerHTML=s+s;}
 
 /* ---------- Xem ảnh ---------- */
-const anh=[...$$('#dsalbum figure'),...$$('#dskk figure'),...$$('.kyvat .kv')];let viTri=0;
+const anh=[...$$('#dsalbum figure'),...$$('#dskk figure'),...$$('.vc-anh'),...$$('.kyvat .kv')];let viTri=0;
 anh.forEach((f,i)=>f.onclick=()=>moAnh(i));
 function moAnh(i){viTri=(i+anh.length)%anh.length;const f=anh[viTri];$('#xem-img').src=f.querySelector('img').src;$('#xem-cap').textContent=(f.querySelector('figcaption')||f.querySelector('.noi')).textContent;$('#xem').classList.add('mo')}
 function dongAnh(){$('#xem').classList.remove('mo')}
