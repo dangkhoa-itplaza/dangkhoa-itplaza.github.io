@@ -809,7 +809,7 @@ addEventListener('keydown',e=>{
 })();
 if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);setTimeout(()=>document.documentElement.classList.add('muot'),800);
 let davao=false;try{davao=sessionStorage.getItem('dk_davao')==='1'}catch(e){}
-if(davao||giamDong){boQua()}else goBios();
+setTimeout(()=>{if(davao||giamDong){boQua()}else goBios()},0);
 
 /* ---------- Hiện dần, đếm số, menu ---------- */
 let kichHoatRoi=false;
