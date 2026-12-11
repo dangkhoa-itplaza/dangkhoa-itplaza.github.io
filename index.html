@@ -317,6 +317,7 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 .album img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
 .album figure:hover img{transform:scale(1.06);filter:saturate(1.1)}
 .album figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:13px;color:#eee;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);opacity:0;transform:translateY(8px);transition:.4s}
+.album figcaption:empty{display:none}
 .album figure:hover figcaption{opacity:1;transform:none}
 @media(max-width:760px){.album{grid-template-columns:repeat(2,1fr)}.album figure,.album figure.to{grid-column:span 1;grid-row:auto;aspect-ratio:4/3}.album figure.to{grid-column:span 2}.album figcaption{opacity:1;transform:none;font-size:11.5px;padding:24px 10px 8px}}
 #xem{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:14px}
@@ -590,8 +591,8 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
     <figure class=""><img src="anh/kk-tang-hoa.jpg" alt="Tặng hoa ở siêu thị" loading="lazy"><figcaption>Tặng hoa ở siêu thị</figcaption></figure>
     <figure class=""><img src="anh/kk-di-bien.jpg" alt="Đi biển" loading="lazy"><figcaption>Đi biển</figcaption></figure>
     <figure class=""><img src="anh/kk-lien-hoan-2.jpg" alt="Liên hoan" loading="lazy"><figcaption>Liên hoan</figcaption></figure>
-    <figure class=""><img src="anh/kk-ngay-nghi.jpg" alt="Ngày nghỉ" loading="lazy"><figcaption>Ngày nghỉ</figcaption></figure>
-    <figure class=""><img src="anh/kk-ben-xe-buyt.jpg" alt="Bến xe buýt" loading="lazy"><figcaption>Bến xe buýt</figcaption></figure>
+    <figure class=""><img src="anh/kk-ngay-nghi.jpg" alt="Khoảnh khắc Đăng Khoa" loading="lazy"><figcaption></figcaption></figure>
+    <figure class=""><img src="anh/kk-ben-xe-buyt.jpg" alt="Khoảnh khắc Đăng Khoa" loading="lazy"><figcaption></figcaption></figure>
   </div>
   <div class="video-cu hien">
     <figure class="vc-anh"><img src="anh/kk-sinh-nhat-4-nam.jpg" alt="Ảnh tập thể sinh nhật 4 năm Đăng Khoa · 2010" loading="lazy"><figcaption>Sinh nhật 4 năm Đăng Khoa · 2010</figcaption></figure>
@@ -663,7 +664,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="ket">
   <div class="nen-anh"></div>
   <div class="vung">
-    <img class="logo-dk hien" src="anh/01-logo-DK-2007.png" alt="" style="margin:0 auto 34px">
+    <img class="logo-dk hien" src="anh/01-logo-DK-2007.png" alt="Logo Công ty Cổ phần Đăng Khoa" style="margin:0 auto 34px">
     <div class="nhan hien">2006 — 2026</div>
     <h2 class="hien">Hẹn gặp lại<br><em>anh chị em Đăng Khoa</em></h2>
   </div>
@@ -871,17 +872,19 @@ locTen();
 /* ---------- Xem ảnh ---------- */
 const anh=[...$$('#dsalbum figure'),...$$('#dskk figure'),...$$('.vc-anh'),...$$('.kyvat .kv')];let viTri=0;
 anh.forEach((f,i)=>f.onclick=()=>moAnh(i));
-function moAnh(i){viTri=(i+anh.length)%anh.length;const f=anh[viTri];$('#xem-img').src=f.querySelector('img').src;$('#xem-cap').textContent=(f.querySelector('figcaption')||f.querySelector('.noi')).textContent;$('#xem').classList.add('mo')}
-function dongAnh(){$('#xem').classList.remove('mo')}
+function moAnh(i){viTri=(i+anh.length)%anh.length;const f=anh[viTri];$('#xem-img').src=f.querySelector('img').src;$('#xem-img').alt=f.querySelector('img').alt;$('#xem-cap').textContent=(f.querySelector('figcaption')||f.querySelector('.noi')||{}).textContent||'';
+  if(!$('#xem').classList.contains('mo')){$('#xem').classList.add('mo');document.documentElement.style.overflow='hidden';try{history.pushState({xem:1},'')}catch(e){}}}
+function dongAnh(tuBack){if(!$('#xem').classList.contains('mo'))return;$('#xem').classList.remove('mo');document.documentElement.style.overflow='';if(!tuBack&&history.state&&history.state.xem)history.back()}
+addEventListener('popstate',()=>dongAnh(true));
 function chuyen(d){moAnh(viTri+d)}
-$('#xem .dong').onclick=dongAnh;$('#xem .truoc').onclick=e=>{e.stopPropagation();chuyen(-1)};$('#xem .sau').onclick=e=>{e.stopPropagation();chuyen(1)};
+$('#xem .dong').onclick=()=>dongAnh();$('#xem .truoc').onclick=e=>{e.stopPropagation();chuyen(-1)};$('#xem .sau').onclick=e=>{e.stopPropagation();chuyen(1)};
 $('#xem').onclick=e=>{if(e.target.id==='xem')dongAnh()};
 let x0=null;$('#xem').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 $('#xem').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)chuyen(dx<0?1:-1);x0=null});
 
 /* ---------- Trứng phục sinh cho dân IT ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('hien-ra');setTimeout(()=>el.classList.remove('hien-ra'),3200)}
-let go='';addEventListener('keydown',e=>{if(e.key.length!==1)return;go=(go+e.key.toLowerCase()).slice(-8);if(go.endsWith('dangkhoa'))toast('🔴 Bảo hành cả niềm tin · 2006 – 2026');if(go.endsWith('ctrlaltdel'))toast('Ctrl+Alt+Del không dùng được ở đây 😄')});
+let go='';addEventListener('keydown',e=>{if(e.key.length!==1||e.target.closest('input,textarea'))return;go=(go+e.key.toLowerCase()).slice(-12);if(go.endsWith('dangkhoa'))toast('🔴 Bảo hành cả niềm tin · 2006 – 2026');if(go.endsWith('ctrlaltdel'))toast('Ctrl+Alt+Del không dùng được ở đây 😄')});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 console.log('%c DK %c Đăng Khoa IT Plaza · 2006 – 2026 ','background:#e41e26;color:#fff;font-weight:900;padding:4px 8px;border-radius:4px 0 0 4px','background:#111;color:#fff;padding:4px 8px;border-radius:0 4px 4px 0');
 console.log('Chào người làm IT 👋 Mở F12 ra xem là biết người nhà rồi. Gõ "dangkhoa" trên trang thử xem.');
