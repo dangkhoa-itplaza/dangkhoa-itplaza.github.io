@@ -1,5 +1,5 @@
 // Đăng Khoa 20 năm · service worker: trang luôn lấy bản mới khi có mạng, ảnh lưu sẵn để mở nhanh và xem được khi mất mạng
-const BAN = 'dk20-v1';
+const BAN = 'dk20-v2';
 const GOC = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(BAN).then(c => c.addAll(GOC))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
