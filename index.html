@@ -191,7 +191,7 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 .dai-hang{overflow:hidden;border-top:1px solid var(--vien);border-bottom:1px solid var(--vien);background:#0d0d10;padding:22px 0;
   -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .dai-hang .chay-ngang{display:flex;gap:56px;width:max-content;animation:truot 42s linear infinite}
-.dai-hang span{font-weight:800;font-size:clamp(18px,2.2vw,26px);letter-spacing:.08em;color:#3d3c42;white-space:nowrap;transition:color .3s}
+.dai-hang span{font-family:var(--mono);font-weight:700;font-size:clamp(18px,2.2vw,26px);letter-spacing:.02em;color:#6a6970;white-space:nowrap;transition:color .3s}
 .dai-hang span:hover{color:var(--do-sang)}
 .dai-hang i{font-style:normal;color:var(--do)}
 @keyframes truot{to{transform:translateX(-50%)}}
@@ -300,16 +300,27 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 /* ============ HÓA ĐƠN ============ */
 .hoadon-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 @media(max-width:860px){.hoadon-wrap{grid-template-columns:1fr}}
-.hoadon{width:100%;max-width:420px;justify-self:center;background:#f8f5ec;color:#1d1d1d;font-family:var(--mono);padding:32px 28px 42px;
-  box-shadow:0 30px 70px rgba(0,0,0,.65);rotate:-1.5deg;position:relative;font-size:13.5px}
-.hoadon::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.025) 22px 23px);pointer-events:none}
-.hoadon::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 8px -2px,transparent 9px,#f8f5ec 10px) 0 0/16px 12px repeat-x}
-.hoadon h5{text-align:center;font-size:17px;letter-spacing:.05em}
-.hoadon .tieu{text-align:center;font-size:12px;border-bottom:1px dashed #999;padding-bottom:12px;margin-bottom:12px}
-.hoadon .dong{display:flex;justify-content:space-between;gap:12px;margin:8px 0}
-.hoadon .dong b{white-space:nowrap}
-.hoadon .cuoi{border-top:1px dashed #999;margin-top:16px;padding-top:12px;text-align:center;font-size:12px}
-.hoadon .dau{position:absolute;right:18px;bottom:8px;border:3px solid rgba(228,30,38,.7);color:rgba(228,30,38,.75);font-weight:700;padding:4px 10px;transform:rotate(-14deg);font-size:13px;letter-spacing:.08em;border-radius:4px}
+.hoadon{width:100%;max-width:470px;justify-self:center;background:#eef2f4;color:#1b1b1b;font-family:Arial,Helvetica,sans-serif;padding:26px 24px 30px;
+  box-shadow:0 30px 70px rgba(0,0,0,.65);rotate:-1.5deg;position:relative;font-size:12.5px;line-height:1.35}
+.hoadon::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.04));pointer-events:none}
+.hoadon .px-dau{display:flex;gap:12px;align-items:center}
+.hoadon .px-logo{font:900 26px/1 Arial;letter-spacing:-1px;border-top:2px solid #111;padding-top:2px}
+.hoadon .px-logo i{font-style:normal;color:#e41e26}
+.hoadon .px-cty{font-size:11px;font-weight:700;text-transform:uppercase}
+.hoadon h5{font-size:clamp(14px,1.6vw,17px);font-weight:900;margin:14px 0 10px;text-transform:uppercase}
+.hoadon .px-tt{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px;margin-bottom:10px}
+.hoadon .px-tt b{text-transform:uppercase;font-size:10.5px}
+.hoadon table{width:100%;border-collapse:collapse;font-size:11.5px}
+.hoadon th,.hoadon td{border:1px solid #333;padding:4px 5px;vertical-align:top}
+.hoadon th{font-size:10.5px;text-transform:uppercase}
+.hoadon td.so,.hoadon th.so{text-align:right;white-space:nowrap}
+.hoadon td.giua{text-align:center}
+.hoadon .px-tong{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+.hoadon .px-tong span:last-child{border:1.5px solid #222;padding:2px 12px;font-size:14px}
+.hoadon .px-chu{font-style:italic;margin-top:8px}
+.hoadon .px-ky{display:flex;justify-content:space-around;font-style:italic;margin:18px 0 26px}
+.hoadon .px-luu{text-align:center;font-weight:700;font-size:10.5px;text-transform:uppercase}
+.hoadon .dau{position:absolute;right:22px;bottom:46px;border:3px solid rgba(228,30,38,.7);color:rgba(228,30,38,.75);font-weight:700;padding:4px 10px;transform:rotate(-14deg);font-size:13px;letter-spacing:.08em;border-radius:4px}
 
 /* ============ BÁO CHÍ ============ */
 .bao{list-style:none;margin-top:24px;border-top:1px solid var(--vien)}
@@ -391,7 +402,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
   <div class="menu">
     <a href="#cauchuyen">Giới thiệu</a><a href="#dongthoigian">Các mốc</a><a href="#coso">Cơ sở</a>
     <a href="#tuongten">Anh chị em</a><a href="#album">Ảnh</a><a href="#khoanhkhac">Khoảnh khắc</a><a href="#kyvat">Kỷ vật</a>
-    <a href="#giaxua">Bảng giá</a><a href="#loinhan">Lời nhắn</a><a href="#hopmat">Họp mặt</a>
+    <a href="#giaxua">Bảng giá</a><a href="#hopmat">Họp mặt</a>
   </div>
 </nav>
 
@@ -405,7 +416,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
     <div class="nhan hien tre1">2006 — 2026</div>
     <h1 class="hero-chu hien tre1">20 năm<span>Đăng Khoa</span></h1>
     <div class="slogan hien tre2">"Bảo hành cả niềm tin"</div>
-    <p class="lon hien tre3">Trang kỷ niệm cho anh chị em từng làm ở Đăng Khoa IT Plaza, 29 Ngọc Khánh. Có ảnh siêu thị ngày mới mở, các mốc chính, danh sách anh chị em và chỗ để mọi người gửi ảnh, lời nhắn.</p>
+    <p class="lon hien tre3">29 Ngọc Khánh — nơi nhiều người có việc làm đầu tiên, người thầy đầu tiên, và những người bạn đến giờ vẫn gọi nhau là anh chị em.</p>
   </div>
   <div class="cuon">CUỘN XUỐNG</div>
 </section>
@@ -428,7 +439,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
   <blockquote class="hien">Bên trong siêu thị, tháng 1/2007.<small>ĐĂNG KHOA IT PLAZA · 29 NGỌC KHÁNH</small></blockquote>
 </div>
 
-<div class="dai-hang" aria-label="Các hãng từng bán tại Đăng Khoa"><div class="chay-ngang" id="hang"></div></div>
+<div class="dai-hang" aria-label="Anh chị em Đăng Khoa"><div class="chay-ngang" id="hang"></div></div>
 
 <!-- DÒNG THỜI GIAN -->
 <section id="dongthoigian"><div class="vung">
@@ -457,7 +468,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
   <div class="nhan hien">31 · 03 · 2011</div>
   <div class="gio hien" id="gio">16:00</div>
   <p class="hien">Chiều 31/3/2011, nhà 5 tầng cạnh siêu thị 51 Huỳnh Thúc Kháng đổ sập.</p>
-  <div class="dam hien">Hàng hỏng nhiều, nhưng không ai bị thương.</div>
+  <div class="dam hien">Chiều hôm ấy, cả dãy phố lặng đi.</div>
   <div class="vach hien"></div>
 </div></section>
 
@@ -479,7 +490,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="tuongten"><div class="vung">
   <div class="nhan hien">Anh chị em</div>
   <h2 class="hien">Danh bạ <em>@dangkhoa.vn</em></h2>
-  <p class="lon hien">Tên email ngày ấy: tên + chữ cái đầu của họ và tên đệm. Email nào còn dấu .. là chưa đủ, ai nhận ra mình thì nhắn trong nhóm Zalo.</p>
+  <p class="lon hien">Tên email ngày ấy: tên + chữ cái đầu của họ và tên đệm.</p>
   <div class="hop-thu hien">
     <div class="ht-thanh"><span>📒 Sổ địa chỉ</span><span class="ht-mo">dangkhoa.vn · Global Address List</span></div>
     <div class="ht-cong-cu"><input id="timten" type="search" placeholder="Tìm theo tên hoặc email, ví dụ hunglh" oninput="locTen()" autocomplete="off"><span class="dem" id="dem"></span></div>
@@ -507,7 +518,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <!-- KHOẢNH KHẮC -->
 <section id="khoanhkhac"><div class="vung">
   <div class="nhan hien">Khoảnh khắc</div>
-  <h2 class="hien">Đi làm, đi ăn, <em>đi hát</em></h2>
+  <h2 class="hien">Trong ca, <em>ngoài ca</em></h2>
   <p class="lon hien">2009 – 2010. Góc bảo hành, góc kỹ thuật, bún chả Ngọc Khánh, lẩu Phùng Hưng, liên hoan cuối năm.</p>
   <div class="album hien" id="dskk">
     <figure class="to"><img src="anh/kk-camera-phong-bao-hanh.jpg" alt="Phòng bảo hành qua camera · 20/2/2009" loading="lazy"><figcaption>Phòng bảo hành qua camera · 20/2/2009</figcaption></figure>
@@ -530,7 +541,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="kyvat"><div class="vung">
   <div class="nhan hien">Kỷ vật</div>
   <h2 class="hien">Đồ cũ <em>còn giữ</em></h2>
-  <p class="lon hien">Bản tin, phiếu bảo hành, hóa đơn, bút, chuột, băng dính… Ai còn giữ món gì thì chụp gửi vào nhóm Zalo để bổ sung.</p>
+  <p class="lon hien">Bản tin, phiếu bảo hành, hóa đơn, bút, chuột, băng dính…</p>
   <div class="kyvat hien">
     <div class="kv"><div class="khung"><img src="anh/kv-ban-tin-bia.jpg" alt="Bản tin Đăng Khoa" loading="lazy"></div><div class="noi"><b>Bản tin Đăng Khoa</b><small>Bìa số Tết</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-ban-tin-muc-luc.jpg" alt="Bản tin Đăng Khoa" loading="lazy"></div><div class="noi"><b>Bản tin Đăng Khoa</b><small>Mục lục, ban biên tập</small></div></div>
@@ -560,26 +571,17 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
       <p class="lon hien">Giá bán tại Đăng Khoa tháng 10/2006. Tỷ giá lúc đó 1 USD = 16.032 đ.</p>
     </div>
     <div class="hoadon hien">
-      <h5>ĐĂNG KHOA IT PLAZA</h5>
-      <div class="tieu">29 Ngọc Khánh · Hà Nội<br>BẢNG GIÁ THÁNG 10/2006</div>
-      <div class="dong"><span>CPU Celeron D 315 2.26GHz</span><b>737.000</b></div>
-      <div class="dong"><span>HDD Samsung 40GB</span><b>737.000</b></div>
-      <div class="dong"><span>VGA GeForce 6200TC 128MB</span><b>770.000</b></div>
-      <div class="dong"><span>Mainboard Intel 865GSAL</span><b>1.058.000</b></div>
-      <div class="dong"><span>LCD Samsung 17" 740N</span><b>3.447.000</b></div>
-      <div class="dong"><span>Tỷ giá 1 USD</span><b>16.032</b></div>
-      <div class="cuoi">*** BẢO HÀNH CẢ NIỀM TIN ***<br>Cảm ơn quý khách</div>
+      <div class="px-dau"><div class="px-logo">D<i>K</i></div><div class="px-cty">Công ty Cổ phần Đăng Khoa<br><span style="font-weight:400;text-transform:none">Địa chỉ: 29 Ngọc Khánh, Hà Nội</span></div></div>
+      <h5>Phiếu xuất kho (có giá trị bảo hành)</h5>
+      <div class="px-tt"><b>Ngày bán:</b><span>10/2006</span><b>Ghi chú:</b><span>Tỷ giá 1 USD = 16.032 đ</span></div>
+      <table><tr><th>STT</th><th>Tên hàng</th><th>SL</th><th class="so">Tổng tiền</th></tr><tr><td class="giua">1</td><td>CPU Celeron D 315 2.26GHz</td><td class="giua">1</td><td class="so">737,000</td></tr><tr><td class="giua">2</td><td>HDD Samsung 40GB</td><td class="giua">1</td><td class="so">737,000</td></tr><tr><td class="giua">3</td><td>VGA GeForce 6200TC 128MB</td><td class="giua">1</td><td class="so">770,000</td></tr><tr><td class="giua">4</td><td>Mainboard Intel 865GSAL</td><td class="giua">1</td><td class="so">1,058,000</td></tr><tr><td class="giua">5</td><td>LCD Samsung 17" 740N</td><td class="giua">1</td><td class="so">3,447,000</td></tr>
+      <tr><td></td><th>Tổng cộng</th><td class="giua">5</td><td class="so"><b>6,749,000</b></td></tr></table>
+      <div class="px-tong"><span>Tiền phải thanh toán:</span><span>6,749,000</span></div>
+      <div class="px-chu">Bằng chữ: Sáu triệu, bảy trăm bốn mươi chín nghìn đồng ./.</div>
+      <div class="px-ky"><span>Thu ngân</span><span>Giao nhận</span><span>Khách hàng</span></div>
+      <div class="px-luu">Quý khách đọc kỹ thông tin hướng dẫn bảo hành ở mặt sau</div>
       <div class="dau">ĐÃ THANH TOÁN</div>
     </div>
-  </div>
-</div></section>
-
-<!-- LỜI NHẮN -->
-<section id="loinhan"><div class="vung">
-  <div class="nhan hien">Lời nhắn</div>
-  <h2 class="hien">Lời <em>nhắn</em></h2>
-  <div class="nhan-luoi hien">
-    <div class="giay mau"><p>Lời nhắn của anh chị em sẽ cập nhật ở đây.</p><small>Tên · Bộ phận · Năm vào làm</small></div>
   </div>
 </div></section>
 
@@ -704,7 +706,7 @@ async function viet(html){if(quaRoi)return;const d=document.createElement('div')
 async function goBios(){
   await ngu(1000);if(quaRoi)return;
   if(!hep()){const K=['██████╗  ██████╗ ','╚════██╗██╔═████╗',' █████╔╝██║██╔██║','██╔═══╝ ████╔╝██║','███████╗╚██████╔╝','╚══════╝ ╚═════╝ '];
-    (async()=>{for(const d of K){if(quaRoi)return;$('#khoi').textContent+=d+'\n';await ngu(70)}$('#khoi').insertAdjacentHTML('beforeend','<span class="nho">2006 · 2026</span>')})()}
+    (async()=>{for(const d of K){if(quaRoi||!$('#khoi'))return;$('#khoi').textContent+=d+'\n';await ngu(70)}$('#khoi')?.insertAdjacentHTML('beforeend','<span class="nho">2006 · 2026</span>')})()}
   $('#bios-dau').innerHTML='<span class="tieu" style="--n:28;--t:.3s">DangKhoa Modular BIOS v20.06</span><span class="dong-mo" style="--n:38;--t:.35s;animation-delay:.3s">Copyright (C) 2006-2026, Dang Khoa JSC</span><span class="do" style="--n:20;--t:.25s;animation-delay:.65s">Bao hanh ca niem tin</span>';
   await ngu(500);
   await viet(hep()?'CPU : Intel Celeron D 315 2.26GHz':'Main Processor : Intel(R) Celeron(R) D 315 2.26GHz');
@@ -763,7 +765,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 /* ---------- Danh bạ ---------- */
 const kd=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const dongLH=(em,ten,i,cho)=>`<div class="lh" style="--tre:${Math.min(i*15,500)}ms" data-t="${kd(em+' '+ten)}"><span class="av">${(ten||em)[0].toUpperCase()}</span><span class="tt"><b>${ten||em}</b><small>${em}${cho?'..':''}<i>@dangkhoa.vn</i></small></span></div>`;
-const TAT_CA=[...DS.map(d=>[...d,0]),...DSC.map(d=>[...d,1])].sort((a,b)=>a[0].localeCompare(b[0]));
+const TAT_CA=[...DS.map(d=>[...d,0]),...DSC.map(d=>[...d,1])].sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0]));
 $('#tuong').innerHTML=TAT_CA.map(([e,t,c],i)=>dongLH(e,t,i,c)).join('');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#tuong').classList.add('ra');o.disconnect()}}),{threshold:.1}).observe($('#tuong'));
 function locTen(){const q=kd($('#timten').value.trim());let n=0;$$('.lh').forEach(e=>{const ok=!q||e.dataset.t.includes(q);e.style.display=ok?'':'none';e.classList.toggle('sang',!!q&&ok);if(ok)n++});
@@ -777,7 +779,7 @@ locTen();
   el.textContent=n+' ngày '+String(g).padStart(2,'0')+':'+String(p).padStart(2,'0')+':'+String(s).padStart(2,'0')};f();setInterval(f,1000)}
 
 /* ---------- Dải hãng ---------- */
-{const H=['INTEL','SAMSUNG','ACER','IBM LENOVO','TOSHIBA','HP','DELL','CANON','NEC','D-LINK','KINGSTON','KINGMAX','CREATIVE','MICROSOFT'];
+{const H=[...DS].sort(()=>Math.random()-.5).map(d=>d[0]+'<i>@</i>');
  const s=H.map(h=>'<span>'+h+'</span><span><i>•</i></span>').join('');$('#hang').innerHTML=s+s;}
 
 /* ---------- Xem ảnh ---------- */
