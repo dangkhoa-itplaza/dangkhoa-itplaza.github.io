@@ -59,8 +59,9 @@ body:not(.khoa) #boqua{display:none}
 
 /* ============ 1. BIOS ============ */
 #bios{position:fixed;inset:0;z-index:100;background:#000;cursor:pointer;transition:opacity .7s}
-#bios .crt{position:absolute;inset:0;color:#d2d2d2;font-family:var(--mono);font-size:clamp(13px,1.9vw,21px);line-height:1.6;
-  padding:max(4.5vh,env(safe-area-inset-top)) 5.5vw;overflow:hidden;text-shadow:0 0 3px rgba(255,255,255,.35);
+#bios .crt{position:absolute;inset:0;color:#dcdcdc;font-family:var(--mono);font-size:clamp(14px,min(2.35vw,3.05vh),27px);line-height:1.52;
+  padding:max(4.5vh,env(safe-area-inset-top)) 5.5vw;overflow:hidden;border-radius:26px/22px;box-shadow:inset 0 0 120px rgba(0,0,0,.95),inset 0 0 0 2px #0a0a0a;
+  text-shadow:-1.4px 0 rgba(255,30,60,.45),1.4px 0 rgba(40,170,255,.4),0 0 6px rgba(255,255,255,.35);
   background:radial-gradient(ellipse at 50% 45%,#0c0c0c 0%,#000 75%);
   animation:crtbat .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes crtbat{0%{transform:scale(1,.003);filter:brightness(6)}35%{transform:scale(1,.003);filter:brightness(6)}
@@ -69,6 +70,11 @@ body:not(.khoa) #boqua{display:none}
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
 #bios .crt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.75) 100%);animation:chop 4s infinite}
+#bios .quet{position:absolute;left:0;right:0;height:22vh;top:-25vh;z-index:3;pointer-events:none;
+  background:linear-gradient(transparent,rgba(255,255,255,.05) 45%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 55%,transparent);animation:quet 5.5s linear 1s infinite}
+@keyframes quet{to{top:110vh}}
+#bios-chu>div,#bios-dau>span{display:block;width:max-content;max-width:100%;overflow:hidden;white-space:pre;animation:go var(--t,.3s) steps(var(--n,30),end) both}
+@keyframes go{from{width:0}}
 @keyframes chop{0%,96%,100%{opacity:1}97%{opacity:.85}98%{opacity:1}}
 #bios .dau-bios{display:flex;align-items:center;gap:22px;margin-bottom:22px}
 #bios .bios-logo{width:clamp(92px,11vw,150px);border-radius:2px;flex:none;filter:saturate(1.15) contrast(1.05);
@@ -76,7 +82,7 @@ body:not(.khoa) #boqua{display:none}
 @keyframes hienlogo{to{opacity:1}}
 #bios .tieu{color:#fff;font-weight:700}
 #bios .do{color:var(--do-sang)}
-#bios .khoi{position:absolute;right:5.5vw;top:calc(max(4.5vh,env(safe-area-inset-top)) + 64px);margin:0;font:700 clamp(11px,1.5vw,20px)/1.05 var(--mono);
+#bios .khoi{position:absolute;right:5.5vw;top:calc(max(4.5vh,env(safe-area-inset-top)) + 64px);margin:0;font:700 clamp(12px,1.75vw,24px)/1.05 var(--mono);
   color:var(--do-sang);text-shadow:0 0 6px rgba(255,70,70,.9),0 0 22px rgba(228,30,38,.6);white-space:pre;z-index:1;pointer-events:none}
 #bios .khoi .nho{display:block;color:#ffd65c;text-shadow:0 0 6px rgba(255,214,92,.7);text-align:center;margin-top:10px;letter-spacing:.3em;font-size:1.1em}
 @media(max-width:900px){#bios .khoi{display:none}}
@@ -88,7 +94,7 @@ body:not(.khoa) #boqua{display:none}
 #bios .goiy span{animation:nhay 1s steps(1) infinite}
 #bios .bios-id{position:absolute;bottom:4vh;left:5.5vw;right:5.5vw;color:#8a8a8a;font-size:.82em;opacity:0;transition:opacity .5s;z-index:3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @keyframes nhay{50%{opacity:0}}
-@media(max-width:600px){#bios .crt{font-size:12.6px}#bios .dau-bios{gap:14px}#bios .crt{padding-top:max(74px,env(safe-area-inset-top))}}
+@media(max-width:600px){#bios .crt{font-size:13.6px;border-radius:0}#bios-dau>span{white-space:normal;width:auto;animation:none}#bios .dau-bios{gap:14px}#bios .crt{padding-top:max(74px,env(safe-area-inset-top))}}
 
 /* ============ 2. MẶT TIỀN ============ */
 #mattien{position:fixed;inset:0;z-index:90;overflow:hidden;background:#000;transition:opacity 1.2s .9s,visibility 1.2s .9s}
@@ -361,6 +367,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 
 <!-- 1. BIOS -->
 <div id="bios" onclick="quaBios()" role="button" aria-label="Nhấn để tiếp tục"><div class="crt">
+  <div class="quet"></div>
   <pre class="khoi" id="khoi" aria-hidden="true"></pre>
   <div class="dau-bios"><img class="bios-logo" src="anh/01-logo-DK-2007.png" alt=""><div id="bios-dau"></div></div>
   <div id="bios-chu"></div>
@@ -449,7 +456,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="ngay-do"><div class="vung">
   <div class="nhan hien">31 · 03 · 2011</div>
   <div class="gio hien" id="gio">16:00</div>
-  <p class="hien">Chiều 31/3/2011, nhà 5 tầng số 47–49 Huỳnh Thúc Kháng đổ sập, đè vào gian laptop và kho hàng của siêu thị số 51. Nhân viên và khách đã được đưa ra ngoài kịp trước khi nhà đổ.</p>
+  <p class="hien">Chiều 31/3/2011, nhà 5 tầng cạnh siêu thị 51 Huỳnh Thúc Kháng đổ sập.</p>
   <div class="dam hien">Hàng hỏng nhiều, nhưng không ai bị thương.</div>
   <div class="vach hien"></div>
 </div></section>
@@ -472,7 +479,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="tuongten"><div class="vung">
   <div class="nhan hien">Anh chị em</div>
   <h2 class="hien">Danh bạ <em>@dangkhoa.vn</em></h2>
-  <p class="lon hien">Tên email ngày ấy: tên + chữ cái đầu của họ và tên đệm.</p>
+  <p class="lon hien">Tên email ngày ấy: tên + chữ cái đầu của họ và tên đệm. Email nào còn dấu .. là chưa đủ, ai nhận ra mình thì nhắn trong nhóm Zalo.</p>
   <div class="hop-thu hien">
     <div class="ht-thanh"><span>📒 Sổ địa chỉ</span><span class="ht-mo">dangkhoa.vn · Global Address List</span></div>
     <div class="ht-cong-cu"><input id="timten" type="search" placeholder="Tìm theo tên hoặc email, ví dụ hunglh" oninput="locTen()" autocomplete="off"><span class="dem" id="dem"></span></div>
@@ -616,10 +623,13 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 const DANH_BA=`
 bachlv – Bách
 bencp – Bền
+canhnp – Cảnh
 chienhd – Chiến
+chungnt – Chung
 datnm – Đạt
 donq – Đô
 giangdtq – Giang
+haidb – Hải
 haina – Hải
 hapt – Hà
 hienpt – Hiên
@@ -630,21 +640,26 @@ hunglh – Hùng
 kienht – Kiên
 liemnt – Liêm
 linhpn – Linh
+linhtt – Linh
+loanvp – Loan
 namnd – Năm
 namnh – Nam
 oanhlk – Oanh
 oanhvk – Oanh
+phuonghtt – Phương
 phuongnt – Phương
 sanhq – San
+tamdt – Tâm
 tanlm – Tân
 thanglx – Thắng
 thanhdx – Thành
 thanhnx – Thanh
 thanhpd – Thành
 thuandd – Thuận
+thuanpn – Thuận
 thuybh – Thúy
-tiennm – Tiến
 tienlm – Tiến
+tiennm – Tiến
 tuannt – Tuấn
 tungnt – Tùng
 tunn – Tú
@@ -654,8 +669,6 @@ anhd – Vân Anh
 anhp – Anh
 bangn – Bằng
 binhd – Bình
-canhp – Cảnh
-chungn – Chung
 ducn – Đức
 haid – Hải
 haiv – Hải
@@ -666,11 +679,9 @@ huongl – Hương
 huyn – Huy
 khanhn – Khánh
 linhh – Linh
-loanv – Loan
 ngan – Nga
 phuongn – Phượng
 phuongv – Phương
-tamd – Tâm
 thanhn – Thanh
 thanhn – Thành
 thuyn – Thúy
@@ -690,12 +701,12 @@ const OK='<span class="ok">OK</span>';
 const hep=()=>innerWidth<600;
 const bc=$('#bios-chu');let quaRoi=false;
 const ngu=ms=>new Promise(r=>setTimeout(r,ms));
-async function viet(html){if(quaRoi)return;const d=document.createElement('div');d.innerHTML=html||'&nbsp;';bc.appendChild(d);return d}
+async function viet(html){if(quaRoi)return;const d=document.createElement('div');d.innerHTML=html||'&nbsp;';const n=Math.max(1,d.textContent.length);d.style.setProperty('--n',n);d.style.setProperty('--t',Math.min(.5,n*.009)+'s');bc.appendChild(d);await ngu(Math.min(500,n*9));return d}
 async function goBios(){
   await ngu(1000);if(quaRoi)return;
   if(!hep()){const K=['██████╗  ██████╗ ','╚════██╗██╔═████╗',' █████╔╝██║██╔██║','██╔═══╝ ████╔╝██║','███████╗╚██████╔╝','╚══════╝ ╚═════╝ '];
     (async()=>{for(const d of K){if(quaRoi)return;$('#khoi').textContent+=d+'\n';await ngu(70)}$('#khoi').insertAdjacentHTML('beforeend','<span class="nho">2006 · 2026</span>')})()}
-  $('#bios-dau').innerHTML='<span class="tieu">DangKhoa Modular BIOS v20.06</span><br><span class="dong-mo">Copyright (C) 2006-2026, Dang Khoa JSC</span><br><span class="do">Bao hanh ca niem tin</span>';
+  $('#bios-dau').innerHTML='<span class="tieu" style="--n:28;--t:.3s">DangKhoa Modular BIOS v20.06</span><span class="dong-mo" style="--n:38;--t:.35s;animation-delay:.3s">Copyright (C) 2006-2026, Dang Khoa JSC</span><span class="do" style="--n:20;--t:.25s;animation-delay:.65s">Bao hanh ca niem tin</span>';
   await ngu(500);
   await viet(hep()?'CPU : Intel Celeron D 315 2.26GHz':'Main Processor : Intel(R) Celeron(R) D 315 2.26GHz');
   await ngu(250);
@@ -752,11 +763,12 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
 /* ---------- Danh bạ ---------- */
 const kd=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-const dongLH=(em,ten,i,cho)=>`<div class="lh${cho?' cho':''}" style="--tre:${Math.min(i*18,500)}ms" data-t="${kd(em+' '+ten)}"><span class="av">${(ten||em)[0].toUpperCase()}</span><span class="tt"><b>${ten||em}${cho?'<em>chờ xác nhận</em>':''}</b><small>${em}${cho?'<u>…</u>':''}<i>@dangkhoa.vn</i></small></span></div>`;
-$('#tuong').innerHTML=DS.map(([e,t],i)=>dongLH(e,t,i,0)).join('')+'<div class="ht-nhom">Chờ xác nhận · nhận ra mình thì nhắn trong nhóm Zalo để điền đủ email</div>'+DSC.map(([e,t],i)=>dongLH(e,t,i+DS.length,1)).join('');
+const dongLH=(em,ten,i,cho)=>`<div class="lh" style="--tre:${Math.min(i*15,500)}ms" data-t="${kd(em+' '+ten)}"><span class="av">${(ten||em)[0].toUpperCase()}</span><span class="tt"><b>${ten||em}</b><small>${em}${cho?'..':''}<i>@dangkhoa.vn</i></small></span></div>`;
+const TAT_CA=[...DS.map(d=>[...d,0]),...DSC.map(d=>[...d,1])].sort((a,b)=>a[0].localeCompare(b[0]));
+$('#tuong').innerHTML=TAT_CA.map(([e,t,c],i)=>dongLH(e,t,i,c)).join('');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#tuong').classList.add('ra');o.disconnect()}}),{threshold:.1}).observe($('#tuong'));
 function locTen(){const q=kd($('#timten').value.trim());let n=0;$$('.lh').forEach(e=>{const ok=!q||e.dataset.t.includes(q);e.style.display=ok?'':'none';e.classList.toggle('sang',!!q&&ok);if(ok)n++});
-  $('.ht-nhom').style.display=q?'none':'';$('#dem').textContent=q?(n?n+' địa chỉ':'Chưa có địa chỉ này trong danh bạ.'):DS.length+' địa chỉ · '+DSC.length+' chờ xác nhận'}
+  $('#dem').textContent=q?(n?n+' địa chỉ':'Chưa có địa chỉ này trong danh bạ.'):(DS.length+DSC.length)+' địa chỉ · đang cập nhật thêm'}
 locTen();
 
 /* ---------- Đếm ngược họp mặt ---------- */
