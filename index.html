@@ -330,6 +330,7 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 #xem .truoc{left:18px;top:50%}#xem .sau{right:18px;top:50%}#xem .dong{right:18px;top:18px}
 
 /* ============ VIDEO ============ */
+#phim{padding:10px 0 70px}.phim{max-width:1100px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px var(--vien)}.phim video{display:block;width:100%;aspect-ratio:16/9;background:#000}.phim-chu{text-align:center;margin-top:16px;color:var(--mo,#9a948c);font-size:14px;letter-spacing:.04em}.phim-chu b{color:var(--kem,#f2ebe1)}
 .video-cu{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:18px;border:1px solid var(--vien);border-radius:10px;background:var(--nen2)}
 .vc-anh{flex:1 1 380px;margin:0;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 6px #1b1b20}.vc-anh img{display:block;width:100%;height:auto}.vc-anh figcaption,.vc-nhan{display:block;padding:9px 12px;font-size:13px;color:#d9cfc4;background:#1b1b20;letter-spacing:.02em}
 .vc-man{flex:0 1 480px;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #1b1b20}
@@ -478,6 +479,14 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
   </div>
   <div class="cuon">CUỘN XUỐNG</div>
 </section>
+
+<!-- PHIM NGẮN -->
+<section id="phim"><div class="vung">
+  <div class="phim hien">
+    <video controls preload="none" playsinline poster="anh/video-20-nam-poster.jpg"><source src="anh/video-20-nam.mp4" type="video/mp4"></video>
+  </div>
+  <p class="phim-chu hien"><b>20 năm nhìn lại</b> · 84 giây · bật tiếng để nghe</p>
+</div></section>
 
 <!-- CÂU CHUYỆN -->
 <section id="cauchuyen"><div class="vung">
