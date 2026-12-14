@@ -492,7 +492,7 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="cauchuyen"><div class="vung">
   <div class="nhan hien">Giới thiệu</div>
   <h2 class="hien">Siêu thị máy tính <em>tự chọn</em><br>ở 29 Ngọc Khánh</h2>
-  <p class="lon hien">Cuối năm 2006, Đăng Khoa IT Plaza mở ở tầng 1 Trung tâm thương mại VKO, cạnh Triển lãm Giảng Võ. Mặt bằng hơn 1.500 m², hàng bày trên kệ, khách vào tự xem, tự chọn. Hồi đó ở Hà Nội chưa nhiều chỗ bán máy tính theo kiểu này.</p>
+  <p class="lon hien">Ngày 15/12/2006, Đăng Khoa IT Plaza mở ở tầng 1 Trung tâm thương mại VKO, cạnh Triển lãm Giảng Võ. Mặt bằng hơn 1.500 m², hàng bày trên kệ, khách vào tự xem, tự chọn. Hồi đó ở Hà Nội chưa nhiều chỗ bán máy tính theo kiểu này.</p>
   <div class="so-lieu hien">
     <div><b data-dem="20">0</b><small>năm nhìn lại</small></div>
     <div><b><span data-dem="1500">0</span><i>m²</i></b><small>siêu thị 29 Ngọc Khánh</small></div>
@@ -810,7 +810,7 @@ async function goBios(){
   const o=[['Primary Master','29 Ngoc Khanh'],['Primary Slave','17T3 Hoang Dao Thuy'],['Secondary Master','10 Tran Phu, Ha Dong'],['Secondary Slave','51 Huynh Thuc Khang']];
   for(const [k,v] of o){const d=await viet((hep()?'IDE '+k.replace('Primary','Pri').replace('Secondary','Sec'):'Detecting IDE '+k)+' ... ');if(!d)return;await ngu(380);d.insertAdjacentHTML('beforeend','<span class="tieu">'+v+'</span>')}
   await ngu(300);await viet('');
-  await viet('Staff Detected : <span class="tieu">'+(soNV>0?soNV:'70+')+' anh chi em</span> '+OK);await ngu(300);
+  await viet('Staff Detected : <span class="tieu">'+(soNV>0?soNV:'100+')+' anh chi em</span> '+OK);await ngu(300);
   await viet('Warranty Check : <span class="tieu">Bao hanh ca niem tin</span> '+OK);await ngu(400);
   await viet('');const l=await viet('Loading ky uc [<span class="thanh-nap" id="nap"></span>] <span id="pt">0%</span>');if(!l)return;
   const N=hep()?14:24;for(let i=1;i<=N;i++){if(quaRoi)return;$('#nap').textContent='█'.repeat(i)+'░'.repeat(N-i);$('#pt').textContent=Math.round(i/N*100)+'%';await ngu(i>N-4?140:55)}
