@@ -314,12 +314,13 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 .album{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
 .album figure{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:#111;grid-column:span 4;aspect-ratio:4/3}
 .album figure.to{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.album figure.rong{grid-column:1/-1;aspect-ratio:3/1}.album figure.rong img{object-position:50% 72%}
 .album img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
 .album figure:hover img{transform:scale(1.06);filter:saturate(1.1)}
 .album figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:13px;color:#eee;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);opacity:0;transform:translateY(8px);transition:.4s}
 .album figcaption:empty{display:none}
 .album figure:hover figcaption{opacity:1;transform:none}
-@media(max-width:760px){.album{grid-template-columns:repeat(2,1fr)}.album figure,.album figure.to{grid-column:span 1;grid-row:auto;aspect-ratio:4/3}.album figure.to{grid-column:span 2}.album figcaption{opacity:1;transform:none;font-size:11.5px;padding:24px 10px 8px}}
+@media(max-width:760px){.album{grid-template-columns:repeat(2,1fr)}.album figure,.album figure.to{grid-column:span 1;grid-row:auto;aspect-ratio:4/3}.album figure.to,.album figure.rong{grid-column:span 2}.album figure.rong{aspect-ratio:16/9}.album figcaption{opacity:1;transform:none;font-size:11.5px;padding:24px 10px 8px}}
 #xem{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:14px}
 #xem.mo{display:flex}
 #xem img{max-width:92vw;max-height:84vh;box-shadow:0 20px 80px rgba(0,0,0,.8)}
@@ -341,6 +342,7 @@ p.lon{font-size:clamp(17px,1.9vw,20px);color:#d6d3ce;max-width:760px;font-weight
 .kv{border:1px solid var(--vien);border-radius:6px;overflow:hidden;background:var(--nen2)}
 .kv{cursor:zoom-in;transition:border-color .3s,transform .3s}.kv:hover{border-color:var(--do);transform:translateY(-3px)}
 .kv .khung{aspect-ratio:1;overflow:hidden;background:#111}.kv .khung img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.kv:hover .khung img{transform:scale(1.05)}
+.kv .khung.vua{background:#f4f4f2}.kv .khung.vua img{object-fit:contain;padding:8px}
 .kv .noi{padding:16px 18px}
 .kv b{display:block;font-size:16px}
 .kv small{color:var(--mo);font-size:13px}
@@ -576,11 +578,12 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
 <section id="khoanhkhac"><div class="vung">
   <div class="nhan hien">Khoảnh khắc</div>
   <h2 class="hien">Làm hết mình, <em>chơi hết mình</em></h2>
-  <p class="lon hien">Góc bảo hành, góc kỹ thuật, giờ nghỉ trưa, bún chả Ngọc Khánh, lẩu Phùng Hưng, đi biển, liên hoan, sinh nhật 3 năm, 4 năm.</p>
+  <p class="lon hien">Góc bảo hành, góc kỹ thuật, giờ nghỉ trưa, bún chả Ngọc Khánh, lẩu Phùng Hưng, đi biển, liên hoan, sinh nhật 3 năm.</p>
   <div class="album hien" id="dskk">
     <figure class="to"><img src="anh/kk-camera-phong-bao-hanh.jpg" alt="Phòng bảo hành qua camera · 20/2/2009" loading="lazy"><figcaption>Phòng bảo hành qua camera · 20/2/2009</figcaption></figure>
     <figure class=""><img src="anh/kk-goc-bao-hanh.jpg" alt="Góc bảo hành · 10/2009" loading="lazy"><figcaption>Góc bảo hành · 10/2009</figcaption></figure>
     <figure class=""><img src="anh/kk-goc-ky-thuat.jpg" alt="Góc kỹ thuật · 10/2009" loading="lazy"><figcaption>Góc kỹ thuật · 10/2009</figcaption></figure>
+    <figure class=""><img src="anh/kk-camera-phong-ky-thuat.jpg" alt="Phòng kỹ thuật qua camera · 21/10/2009" loading="lazy"><figcaption>Phòng kỹ thuật qua camera · 21/10/2009</figcaption></figure>
     <figure class=""><img src="anh/kk-trang-tri-noel.jpg" alt="Trang trí Noel · 12/2009" loading="lazy"><figcaption>Trang trí Noel · 12/2009</figcaption></figure>
     <figure class=""><img src="anh/kk-goc-tiep-nhan.jpg" alt="Góc nhân viên tiếp nhận · 1/2010" loading="lazy"><figcaption>Góc nhân viên tiếp nhận · 1/2010</figcaption></figure>
     <figure class=""><img src="anh/kk-ca-sy.jpg" alt="Ca sỹ · 2/2010" loading="lazy"><figcaption>Ca sỹ · 2/2010</figcaption></figure>
@@ -589,15 +592,15 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
     <figure class=""><img src="anh/kk-bun-cha-ngoc-khanh.jpg" alt="Bún chả Ngọc Khánh · 2/2010" loading="lazy"><figcaption>Bún chả Ngọc Khánh · 2/2010</figcaption></figure>
     <figure class=""><img src="anh/kk-gio-nghi-trua.jpg" alt="Giờ nghỉ trưa" loading="lazy"><figcaption>Giờ nghỉ trưa</figcaption></figure>
     <figure class=""><img src="anh/kk-tang-hoa.jpg" alt="Chị Linh, chị Thúy" loading="lazy"><figcaption>Chị Linh, chị Thúy</figcaption></figure>
-    <figure class=""><img src="anh/kk-di-bien.jpg" alt="Đi biển" loading="lazy"><figcaption>Đi biển</figcaption></figure>
     <figure class=""><img src="anh/kk-lien-hoan-2.jpg" alt="Liên hoan" loading="lazy"><figcaption>Liên hoan</figcaption></figure>
     <figure class=""><img src="anh/kk-ngay-nghi.jpg" alt="Khoảnh khắc Đăng Khoa" loading="lazy"><figcaption></figcaption></figure>
     <figure class=""><img src="anh/kk-ben-xe-buyt.jpg" alt="Khoảnh khắc Đăng Khoa" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="rong"><img src="anh/kk-di-bien.jpg" alt="Đi biển" loading="lazy"><figcaption>Đi biển</figcaption></figure>
   </div>
   <div class="video-cu hien">
-    <figure class="vc-anh"><img src="anh/kk-sinh-nhat-4-nam.jpg" alt="Ảnh tập thể sinh nhật 4 năm Đăng Khoa · 2010" loading="lazy"><figcaption>Sinh nhật 4 năm · 2010</figcaption></figure>
-    <div class="vc-man"><video controls preload="none" playsinline poster="anh/video-sinh-nhat-dk-poster.jpg"><source src="anh/video-sinh-nhat-dk.mp4" type="video/mp4"></video><div class="vc-nhan">Sinh nhật 3 năm · 15/12/2009</div></div>
-    <div class="vc-chu"><b>Sinh nhật Đăng Khoa</b><small>Video quay bằng điện thoại · 45 giây</small></div>
+    <figure class="vc-anh"><img src="anh/kk-sinh-nhat-4-nam.jpg" alt="Ảnh tập thể sinh nhật 3 năm Đăng Khoa · 15/12/2009" loading="lazy"><figcaption>Ảnh tập thể · Sinh nhật 3 năm · 15/12/2009</figcaption></figure>
+    <div class="vc-man"><video controls preload="none" playsinline poster="anh/video-sinh-nhat-dk-poster.jpg"><source src="anh/video-sinh-nhat-dk.mp4" type="video/mp4"></video><div class="vc-nhan">Video quay bằng điện thoại · 45 giây</div></div>
+    <div class="vc-chu"><b>Sinh nhật 3 năm Đăng Khoa · 15/12/2009</b></div>
   </div>
 </div></section>
 
@@ -611,15 +614,22 @@ footer .dc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margi
     <div class="kv"><div class="khung"><img src="anh/kv-ban-tin-muc-luc.jpg" alt="Bản tin Đăng Khoa" loading="lazy"></div><div class="noi"><b>Bản tin Đăng Khoa</b><small>Mục lục, ban biên tập</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-ban-tin-thu-gian.jpg" alt="Bản tin Đăng Khoa" loading="lazy"></div><div class="noi"><b>Bản tin Đăng Khoa</b><small>Góc thư giãn</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-quang-cao-rp4-2009.jpg" alt="Máy bộ RP4 "Mãn Đam Mê"" loading="lazy"></div><div class="noi"><b>Máy bộ RP4 "Mãn Đam Mê"</b><small>Quảng cáo trong Bản tin 6/2009</small></div></div>
+    <div class="kv"><div class="khung vua"><img src="anh/kv-dao-tao-5s-1.jpg" alt="Tài liệu đào tạo 5S" loading="lazy"></div><div class="noi"><b>Tài liệu đào tạo 5S</b><small>4/2008</small></div></div>
+    <div class="kv"><div class="khung vua"><img src="anh/kv-dao-tao-5s-2.jpg" alt="5S – "hơi thở của siêu thị"" loading="lazy"></div><div class="noi"><b>5S – "hơi thở của siêu thị"</b><small>Tài liệu đào tạo 4/2008</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-sach-huong-dan.jpg" alt="Sách hướng dẫn sử dụng máy tính" loading="lazy"></div><div class="noi"><b>Sách hướng dẫn sử dụng máy tính</b><small>Tài liệu nội bộ</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-intel-partner.jpg" alt="Intel Channel Partner Premier" loading="lazy"></div><div class="noi"><b>Intel Channel Partner Premier</b><small>Bảng chứng nhận</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-dell-retailer.jpg" alt="Dell Authorized Retailer" loading="lazy"></div><div class="noi"><b>Dell Authorized Retailer</b><small>Bảng chứng nhận</small></div></div>
+    <div class="kv"><div class="khung vua"><img src="anh/kv-phieu-yeu-cau-xu-ly.jpg" alt="Phiếu yêu cầu xử lý" loading="lazy"></div><div class="noi"><b>Phiếu yêu cầu xử lý</b><small>Mẫu phiếu bảo hành</small></div></div>
+    <div class="kv"><div class="khung vua"><img src="anh/kv-phieu-nhan-bh-dv.jpg" alt="Phiếu nhận bảo hành, dịch vụ" loading="lazy"></div><div class="noi"><b>Phiếu nhận bảo hành, dịch vụ</b><small>Mẫu phiếu</small></div></div>
+    <div class="kv"><div class="khung vua"><img src="anh/kv-bien-ban-kiem-tra.jpg" alt="Biên bản kiểm tra thiết bị" loading="lazy"></div><div class="noi"><b>Biên bản kiểm tra thiết bị</b><small>Mẫu phiếu kho</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-phieu-xuat-kho-2009.jpg" alt="Phiếu xuất kho" loading="lazy"></div><div class="noi"><b>Phiếu xuất kho</b><small>9/2009</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-phieu-bao-hanh-2010.jpg" alt="Phiếu nhận hàng bảo hành" loading="lazy"></div><div class="noi"><b>Phiếu nhận hàng bảo hành</b><small>8/2010</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-hoa-don-2010.jpg" alt="Hóa đơn bán hàng" loading="lazy"></div><div class="noi"><b>Hóa đơn bán hàng</b><small>11/2010</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-to-roi-doi-cu.jpg" alt="Tờ rơi "Đổi cũ lấy mới"" loading="lazy"></div><div class="noi"><b>Tờ rơi "Đổi cũ lấy mới"</b><small></small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-phong-bi.jpg" alt="Phong bì Máy tính Đăng Khoa" loading="lazy"></div><div class="noi"><b>Phong bì Máy tính Đăng Khoa</b><small></small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-bia-ho-so.jpg" alt="Bìa hồ sơ Đăng Khoa IT Plaza" loading="lazy"></div><div class="noi"><b>Bìa hồ sơ Đăng Khoa IT Plaza</b><small></small></div></div>
+    <div class="kv"><div class="khung"><img src="anh/kv-nhan-dia-cd.jpg" alt="Nhãn đĩa CD" loading="lazy"></div><div class="noi"><b>Nhãn đĩa CD</b><small>Driver · Ebook and software free</small></div></div>
+    <div class="kv"><div class="khung"><img src="anh/kv-tem-hoi-dap.jpg" alt="Tem "Hỏi đáp kỹ thuật"" loading="lazy"></div><div class="noi"><b>Tem "Hỏi đáp kỹ thuật"</b><small>04.3772 4772 · máy lẻ 38</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-hop-danh-thiep.jpg" alt="Hộp đựng danh thiếp" loading="lazy"></div><div class="noi"><b>Hộp đựng danh thiếp</b><small>Logo DK</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-chuot-dk.jpg" alt="Chuột quang" loading="lazy"></div><div class="noi"><b>Chuột quang</b><small>Logo DK</small></div></div>
     <div class="kv"><div class="khung"><img src="anh/kv-but-do.jpg" alt="Bút www.dangkhoa.vn" loading="lazy"></div><div class="noi"><b>Bút www.dangkhoa.vn</b><small></small></div></div>
