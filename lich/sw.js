@@ -1,5 +1,5 @@
 // Service worker — tạo bởi build.mjs. VERSION đổi mỗi lần build → máy người dùng nhận "Có bản mới".
-const VERSION = "e57d4d88a7";
+const VERSION = "98d82091ff";
 const CACHE = "lichvietnam-" + VERSION;
 const ASSETS = [
   "./",
@@ -10,20 +10,18 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./fonts/eb-garamond-vietnamese-400-normal.woff2",
-  "./fonts/eb-garamond-latin-400-normal.woff2",
-  "./fonts/eb-garamond-vietnamese-600-normal.woff2",
-  "./fonts/eb-garamond-latin-600-normal.woff2",
-  "./fonts/eb-garamond-vietnamese-700-normal.woff2",
-  "./fonts/eb-garamond-latin-700-normal.woff2",
-  "./fonts/eb-garamond-vietnamese-400-italic.woff2",
-  "./fonts/eb-garamond-latin-400-italic.woff2",
-  "./fonts/playfair-display-vietnamese-400-normal.woff2",
-  "./fonts/playfair-display-latin-400-normal.woff2",
+  "./fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
+  "./fonts/be-vietnam-pro-latin-400-normal.woff2",
+  "./fonts/be-vietnam-pro-vietnamese-500-normal.woff2",
+  "./fonts/be-vietnam-pro-latin-500-normal.woff2",
+  "./fonts/be-vietnam-pro-vietnamese-600-normal.woff2",
+  "./fonts/be-vietnam-pro-latin-600-normal.woff2",
+  "./fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+  "./fonts/be-vietnam-pro-latin-700-normal.woff2",
+  "./fonts/be-vietnam-pro-vietnamese-800-normal.woff2",
+  "./fonts/be-vietnam-pro-latin-800-normal.woff2",
   "./fonts/playfair-display-vietnamese-700-normal.woff2",
-  "./fonts/playfair-display-latin-700-normal.woff2",
-  "./fonts/playfair-display-vietnamese-900-normal.woff2",
-  "./fonts/playfair-display-latin-900-normal.woff2"
+  "./fonts/playfair-display-latin-700-normal.woff2"
 ];
 
 self.addEventListener("install", e => {
