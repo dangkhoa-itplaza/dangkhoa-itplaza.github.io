@@ -1,5 +1,5 @@
 // Service worker — tạo bởi build.mjs. VERSION đổi mỗi lần build → máy người dùng nhận "Có bản mới".
-const VERSION = "98d82091ff";
+const VERSION = "2b13e25df2";
 const CACHE = "lichvietnam-" + VERSION;
 const ASSETS = [
   "./",
@@ -46,8 +46,8 @@ self.addEventListener("fetch", e => {
   const rel = url.pathname.slice(scope.pathname.length);
   // Chỉ phục vụ trang lịch (gốc). Các trang khác cùng tên miền (vd /hmpp/) đi thẳng ra mạng.
   if (req.mode === "navigate") {
-    if (rel === "" || rel === "index.html") e.respondWith(caches.match("./index.html").then(r => r || fetch(req)));
+    if (rel === "" || rel === "index.html") e.respondWith(caches.open(CACHE).then(c => c.match("./index.html")).then(r => r || fetch(req)));
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true })).then(r => r || fetch(req)));
 });
