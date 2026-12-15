@@ -1,5 +1,5 @@
 // Service worker — tạo bởi build.mjs. VERSION đổi mỗi lần build → máy người dùng nhận "Có bản mới".
-const VERSION = "2b13e25df2";
+const VERSION = "6bd7b1e282";
 const CACHE = "lichvietnam-" + VERSION;
 const ASSETS = [
   "./",
